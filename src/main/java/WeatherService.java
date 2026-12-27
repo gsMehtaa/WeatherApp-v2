@@ -64,4 +64,36 @@ public class WeatherService {
             throw new IOException(
                     "API request failed: " + statusCode);
         }
+        JSONObject json = new JSONObject(response.body());
+
+        JSONObject main = json.getJSONObject("main");
+
+        String cityName = json.getString("name");
+
+        String country = json.getJSONObject("sys")
+                .getString("country");
+
+        double temperature = main.getDouble("temp");
+
+        double feelsLike = main.getDouble("feels_like");
+
+        int humidity = main.getInt("humidity");
+
+        String description = json.getJSONArray("weather")
+                .getJSONObject(0)
+                .getString("description");
+
+        double windSpeed = json.getJSONObject("wind")
+                .getDouble("speed");
+
+        return new WeatherData(
+                cityName,
+                country,
+                temperature,
+                feelsLike,
+                description,
+                humidity,
+                windSpeed
+        );
+    }
 }
