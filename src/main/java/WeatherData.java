@@ -22,6 +22,20 @@ public class WeatherData {
         this.humidity = humidity;
         this.windSpeed = windSpeed;
     }
+    public String getClothingRecommendation() {
+
+        if (feelsLike <= 0) {
+            return "Wear a heavy winter jacket and gloves.";
+        } else if (feelsLike <= 10) {
+            return "Wear a warm jacket.";
+        } else if (feelsLike <= 20) {
+            return "Wear a hoodie or light jacket.";
+        } else if (feelsLike <= 30) {
+            return "A T-shirt should be comfortable.";
+        } else {
+            return "Wear light clothing and stay hydrated.";
+        }
+    }
 
     public void displayWeather() {
         System.out.println("\n------------------------------");
