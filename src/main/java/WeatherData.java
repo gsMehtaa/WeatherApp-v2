@@ -39,6 +39,17 @@ public class WeatherData {
     public double getFahrenheit() {
         return (temperature * 9.0 / 5.0) + 32;
     }
+    public String getWindCondition() {
+        if (windSpeed < 2) {
+            return "Calm";
+        } else if (windSpeed < 6) {
+            return "Light breeze";
+        } else if (windSpeed < 11) {
+            return "Moderate wind";
+        } else {
+            return "Strong wind";
+        }
+    }
 
     public void displayWeather() {
         System.out.println("\n------------------------------");
@@ -54,6 +65,7 @@ public class WeatherData {
         System.out.printf("Wind Speed: %.1f m/s%n", windSpeed);
 
         System.out.printf("Fahrenheit: %.1f°F%n", getFahrenheit());
+        System.out.println("Wind Condition: " + getWindCondition());
 
         System.out.println("------------------------------");
     }
