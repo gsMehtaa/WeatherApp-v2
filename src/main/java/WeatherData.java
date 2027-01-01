@@ -36,6 +36,9 @@ public class WeatherData {
             return "Wear light clothing and stay hydrated.";
         }
     }
+    public double getFahrenheit() {
+        return (temperature * 9.0 / 5.0) + 32;
+    }
 
     public void displayWeather() {
         System.out.println("\n------------------------------");
@@ -49,6 +52,8 @@ public class WeatherData {
         System.out.println("Humidity: " + humidity + "%");
 
         System.out.printf("Wind Speed: %.1f m/s%n", windSpeed);
+
+        System.out.printf("Fahrenheit: %.1f°F%n", getFahrenheit());
 
         System.out.println("------------------------------");
     }
